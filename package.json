@@ -1,0 +1,33 @@
+{
+  "name": "@namechecker/root",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "build:cli": "tsc -p packages/cli/tsconfig.json",
+    "link:cli": "bun run build:cli && cd packages/cli && bun link",
+    "typecheck": "turbo typecheck",
+    "lint": "turbo lint",
+    "fmt": "oxfmt --write",
+    "cli": "bun run packages/cli/src/main.ts",
+    "check": "bun run packages/cli/src/main.ts check"
+  },
+  "devDependencies": {
+    "@typescript/native-preview": "^7.0.0-dev.20260218.1",
+    "oxfmt": "^0.33.0",
+    "oxlint": "^1.48.0",
+    "oxlint-tsgolint": "^0.14.0",
+    "playwright": "^1.58.2",
+    "turbo": "^2",
+    "typescript": "^5"
+  },
+  "packageManager": "bun@1.3.6",
+  "trustedDependencies": [
+    "sharp",
+    "unrs-resolver"
+  ]
+}

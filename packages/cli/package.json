@@ -1,0 +1,30 @@
+{
+  "name": "namechecker",
+  "version": "1.0.0",
+  "description": "Check project name availability across domains, GitHub, npm, PyPI, and more",
+  "keywords": [
+    "availability",
+    "checker",
+    "cli",
+    "domain",
+    "github",
+    "name",
+    "npm"
+  ],
+  "homepage": "https://namechecker.dev",
+  "license": "MIT",
+  "bin": {
+    "namechecker": "dist/cli/src/bin.js"
+  },
+  "files": [
+    "dist/"
+  ],
+  "type": "module",
+  "dependencies": {
+    "@effect/platform-node": "^4.0.0-beta.2",
+    "effect": "^4.0.0-beta.2"
+  },
+  "devDependencies": {
+    "@namechecker/core": "workspace:*"
+  }
+}
