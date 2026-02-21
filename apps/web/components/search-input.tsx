@@ -8,9 +8,10 @@ import { Loader2, Search } from "lucide-react"
 interface SearchInputProps {
   onSearch: (name: string) => void
   isLoading: boolean
+  defaultValue?: string
 }
 
-export function SearchInput({ onSearch, isLoading }: SearchInputProps) {
+export function SearchInput({ onSearch, isLoading, defaultValue }: SearchInputProps) {
   const inputRef = useRef<HTMLInputElement>(null)
 
   const handleSubmit = (e: FormEvent) => {
@@ -30,6 +31,7 @@ export function SearchInput({ onSearch, isLoading }: SearchInputProps) {
         maxLength={64}
         required
         autoFocus
+        defaultValue={defaultValue}
         className="h-11 flex-1 rounded-lg px-3.5 text-sm"
       />
       <Button

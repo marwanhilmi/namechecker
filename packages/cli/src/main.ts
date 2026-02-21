@@ -157,8 +157,10 @@ const check = Command.make(
       const avail = [...results.values()].filter((r) => r.available === true).length
       const taken = [...results.values()].filter((r) => r.available === false).length
       const unknown = results.size - avail - taken
+      const shareUrl = `https://namechecker.dev/?q=${encodeURIComponent(config.name)}&plugins=${enabledIds.join(",")}`
       process.stdout.write(
-        `\n${DIM}  ${avail} available · ${taken} taken · ${unknown} unknown${R}\n\n`,
+        `\n${DIM}  ${avail} available · ${taken} taken · ${unknown} unknown${R}\n` +
+          `${DIM}  Share → ${R}${CYAN}${shareUrl}${R}\n\n`,
       )
     }),
 ).pipe(Command.withDescription("Check name availability across services"))
