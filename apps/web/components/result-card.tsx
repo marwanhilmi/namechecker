@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { ICONS } from "./icons"
+import { PluginIcon } from "./icons"
 import { ChevronDown, ChevronRight, ExternalLink, Loader2 } from "lucide-react"
 
 interface SubResult {
@@ -43,14 +43,13 @@ export function ResultCard({ pluginName, pluginIcon, result, isPending }: Result
       setExpanded(true)
     }
   }, [isPartialResult])
-  const Icon = ICONS[pluginIcon]
 
   if (isPending) {
     return (
       <Card size="sm">
         <CardContent className="flex items-center gap-3.5">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted">
-            {Icon && <Icon className="h-4 w-4 text-muted-foreground" />}
+            <PluginIcon src={pluginIcon} className="h-4 w-4 text-muted-foreground" />
           </div>
           <div className="flex-1 min-w-0">
             <div className="text-sm font-medium">{pluginName}</div>
@@ -111,7 +110,7 @@ export function ResultCard({ pluginName, pluginIcon, result, isPending }: Result
       <CardContent className="flex flex-col gap-0">
         <div className="flex items-center gap-3.5">
           <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${iconBg}`}>
-            {Icon && <Icon className={`h-4 w-4 ${iconColor}`} />}
+            <PluginIcon src={pluginIcon} className={`h-4 w-4 ${iconColor}`} />
           </div>
           <button
             className="flex flex-1 min-w-0 items-center gap-2 text-left"

@@ -18,7 +18,8 @@ export interface CheckResult {
 export interface NameChecker {
   readonly id: string
   readonly name: string
-  readonly icon: string
+  readonly icon: `<svg${string}</svg>`
+  readonly hidden?: boolean
   readonly check: (
     name: string,
   ) => Effect.Effect<CheckResult, PluginCheckError, HttpClient.HttpClient>
