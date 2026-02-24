@@ -89,4 +89,5 @@ export const pluginMeta = plugins.map((p) => ({
   id: p.id,
   name: p.name,
   icon: p.icon,
+  hidden: p.hidden ?? false,
 }))

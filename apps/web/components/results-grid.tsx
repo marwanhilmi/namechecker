@@ -9,12 +9,7 @@ interface CheckResult {
   subs?: readonly { label: string; available: boolean | null; url: string }[]
 }
 
-interface PluginMeta {
-  id: string
-  name: string
-  icon: string
-  hidden?: boolean
-}
+import type { PluginMeta } from "./home-client"
 
 interface ResultsGridProps {
   plugins: PluginMeta[]

@@ -1,15 +1,9 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { ICONS } from "./icons"
+import { PluginIcon } from "./icons"
 import { Check } from "lucide-react"
-
-interface PluginMeta {
-  id: string
-  name: string
-  icon: string
-  hidden?: boolean
-}
+import type { PluginMeta } from "./home-client"
 
 interface PluginTogglesProps {
   plugins: PluginMeta[]
@@ -59,7 +53,6 @@ export function PluginToggles({
       <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
         {plugins.map((plugin) => {
           const isOn = enabled.has(plugin.id)
-          const Icon = ICONS[plugin.icon]
           return (
             <button
               key={plugin.id}
@@ -80,7 +73,7 @@ export function PluginToggles({
               >
                 {isOn && <Check className="h-3 w-3" />}
               </div>
-              {Icon && <Icon className="h-3.5 w-3.5 shrink-0" />}
+              <PluginIcon src={plugin.icon} className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">{plugin.name}</span>
             </button>
           )
